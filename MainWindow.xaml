@@ -1,0 +1,72 @@
+<Window x:Class="AkashAI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AkashAI"
+        mc:Ignorable="d"
+        Title="AkashAI" Height="540" Width="520">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <Button x:Name="StartButton"
+                    Width="100"
+                    Margin="0,0,12,0"
+                    Click="StartButton_Click">Start</Button>
+            <Button x:Name="StopButton"
+                    Width="100"
+                    IsEnabled="False"
+                    Click="StopButton_Click">Stop</Button>
+        </StackPanel>
+
+        <TextBlock x:Name="AudioLevelTextBlock"
+                   Grid.Row="1"
+                   Margin="0,16,0,0"
+                   FontSize="16"
+                   Text="Audio Level: 0.00" />
+
+        <TextBlock Grid.Row="2"
+                   Margin="0,16,0,4"
+                   Text="Detected Question" />
+
+        <TextBlock x:Name="DetectedQuestionTextBlock"
+                   Grid.Row="3"
+                   TextWrapping="Wrap"
+                   Text="None" />
+
+        <TextBlock Grid.Row="4"
+                   Margin="0,16,0,4"
+                   Text="Question Type" />
+
+        <TextBlock x:Name="QuestionTypeTextBlock"
+                   Grid.Row="5"
+                   Text="Unknown" />
+
+        <Grid Grid.Row="6"
+              Margin="0,16,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Margin="0,0,0,8"
+                       Text="Transcript" />
+
+            <TextBox x:Name="TranscriptTextBox"
+                     Grid.Row="1"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     TextWrapping="Wrap"
+                     IsReadOnly="True" />
+        </Grid>
+    </Grid>
+</Window>
